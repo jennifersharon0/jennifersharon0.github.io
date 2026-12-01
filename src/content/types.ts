@@ -40,6 +40,8 @@ export interface ProjectContent {
   highlights?: string[];
   /** Contribution personnelle, pour les projets d'équipe. */
   contribution?: string[];
+  /** Phrase d'introduction facultative, affichée avant la liste de la contribution. */
+  contributionIntro?: string;
   challenges?: Challenge[];
   learnings?: string[];
   limits?: string[];

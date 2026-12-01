@@ -3,7 +3,6 @@ const PATHS = {
   arrowRight: <path d="M5 12h14m-6-6 6 6-6 6" />,
   arrowLeft: <path d="M19 12H5m6-6-6 6 6 6" />,
   arrowUp: <path d="M12 19V5m-6 6 6-6 6 6" />,
-  download: <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />,
   mail: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />

@@ -5,8 +5,6 @@
  *   npm run images
  *
  * À relancer uniquement si une image source change.
- * Le CV n'est pas traité ici : le fichier publié est directement public/cv/<nom>.pdf
- * (chemin défini par `cvFile` dans src/content/profile.ts).
  */
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';

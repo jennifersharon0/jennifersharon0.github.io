@@ -43,7 +43,7 @@ export function allRoutes(slugs: string[]): { path: string; lang: Lang; slug?: s
   ]);
 }
 
-/** Préfixe un chemin de ressource publique (image, CV) avec la base GitHub Pages. */
+/** Préfixe un chemin de ressource publique (image) avec la base GitHub Pages. */
 export function asset(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 }

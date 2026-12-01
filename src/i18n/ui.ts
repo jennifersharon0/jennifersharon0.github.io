@@ -33,12 +33,10 @@ const fr = {
     projects: 'Projets',
     journey: 'Parcours',
     contact: 'Contact',
-    cv: 'CV',
   },
   hero: {
     availability: "Recherche un stage de fin d'études · 6 mois · démarrage possible entre février et début avril 2027",
     seeProjects: 'Découvrir mes projets',
-    downloadCv: 'Télécharger mon CV',
     factsLabel: 'Quelques résultats issus de mes projets',
   },
   sections: {
@@ -121,7 +119,6 @@ const fr = {
     email: 'E-mail',
     linkedin: 'LinkedIn',
     github: 'GitHub',
-    cv: 'CV (PDF)',
     copy: "Copier l'adresse",
     copied: 'Adresse copiée',
     copyFailed: 'Copie impossible, sélectionnez l’adresse à la main',
@@ -167,12 +164,10 @@ const en: UiStrings = {
     projects: 'Projects',
     journey: 'Background',
     contact: 'Contact',
-    cv: 'Resume',
   },
   hero: {
     availability: 'Looking for an end-of-studies internship · 6 months · possible start between February and early April 2027',
     seeProjects: 'Explore my projects',
-    downloadCv: 'Download my resume',
     factsLabel: 'A few results from my projects',
   },
   sections: {
@@ -255,7 +250,6 @@ const en: UiStrings = {
     email: 'Email',
     linkedin: 'LinkedIn',
     github: 'GitHub',
-    cv: 'Resume (PDF)',
     copy: 'Copy address',
     copied: 'Address copied',
     copyFailed: 'Could not copy, please select the address by hand',

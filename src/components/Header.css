@@ -91,20 +91,10 @@
   background: rgba(250, 247, 242, 0.08);
 }
 
-.nav-cv-mobile {
-  display: none;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.header-cv {
-  min-height: 40px;
-  padding: 0 16px;
-  font-size: 0.9rem;
 }
 
 /* ---------- Sélecteur de langue ---------- */
@@ -182,10 +172,6 @@
     display: inline-grid;
   }
 
-  .header-cv {
-    display: none;
-  }
-
   .header-actions {
     margin-left: auto;
   }
@@ -221,12 +207,6 @@
   .main-nav a:not(.btn):hover {
     background: none;
   }
-
-  .nav-cv-mobile {
-    display: inline-flex;
-    width: 100%;
-    margin-top: 20px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -259,11 +239,4 @@
 
 .site-header :focus-visible {
   outline-color: var(--nav-accent);
-}
-
-/* Bouton CV du menu mobile : bordeaux sur or (5,3:1) */
-.site-header .nav-cv-mobile,
-.site-header .nav-cv-mobile:hover {
-  background: var(--nav-accent);
-  color: var(--burgundy);
 }

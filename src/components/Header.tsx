@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { profile } from '../content/profile';
-import { asset, homePath, SECTION_IDS } from '../i18n/routes';
+import { homePath, SECTION_IDS } from '../i18n/routes';
 import { useLang } from '../i18n/useLang';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
@@ -54,19 +54,11 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-primary nav-cv-mobile" href={asset(profile.cvFile[lang])} download>
-            <Icon name="download" />
-            {t.hero.downloadCv}
-          </a>
         </nav>
 
         <div className="header-actions">
           <LangSwitch />
           <ThemeToggle />
-          <a className="btn btn-ghost header-cv" href={asset(profile.cvFile[lang])} download>
-            <Icon name="download" />
-            {t.nav.cv}
-          </a>
           <button
             type="button"
             className="icon-btn menu-toggle"

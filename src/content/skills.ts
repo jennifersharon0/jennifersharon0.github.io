@@ -100,7 +100,7 @@ export const skillGroups: SkillGroup[] = [
     title: { fr: 'MLOps, tests & déploiement', en: 'MLOps, testing & deployment' },
     skills: [
       { name: 'Git / GitHub', projects: ['datalearn', 'ademe-vrp'] },
-      { name: 'MLflow · DVC', projects: ['diabetes-deep-learning'] },
+      { name: 'MLflow', projects: ['diabetes-deep-learning'] },
       { name: 'Docker · GitHub Actions (CI/CD)', projects: ['diabetes-deep-learning', 'datalearn'] },
       { name: 'pytest · tests de non-régression', projects: ['datalearn'] },
       { name: 'tf.data · traitements reprenables', projects: ['leyenda-computer-vision'] },

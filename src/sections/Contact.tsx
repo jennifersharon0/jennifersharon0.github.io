@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { SectionHeading } from '../components/SectionHeading';
 import { profile } from '../content/profile';
-import { asset } from '../i18n/routes';
 import { useLang } from '../i18n/useLang';
 import './Contact.css';
 
@@ -13,7 +12,7 @@ type CopyState = 'idle' | 'copied' | 'failed';
  * ouvre directement la messagerie du visiteur.
  */
 export function Contact({ index }: { index: number }) {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const [copy, setCopy] = useState<CopyState>('idle');
 
   async function copyEmail() {
@@ -77,15 +76,6 @@ export function Contact({ index }: { index: number }) {
                 </a>
               </li>
             )}
-            <li>
-              <a className="contact-link card" href={asset(profile.cvFile[lang])} download>
-                <Icon name="download" />
-                <span>
-                  <span className="contact-link-label">{t.contact.cv}</span>
-                  <span className="contact-link-value">{t.hero.downloadCv}</span>
-                </span>
-              </a>
-            </li>
             <li>
               <div className="contact-link card is-static">
                 <Icon name="pin" />

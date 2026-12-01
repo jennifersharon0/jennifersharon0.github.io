@@ -398,9 +398,17 @@
 }
 
 .case-contribution {
-  padding: 18px 22px 18px 40px;
+  padding: 18px 22px;
   border-left: 3px solid var(--gold);
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
   background: var(--surface);
   color: var(--ink);
+}
+
+.case-contribution .case-list {
+  color: var(--ink);
+}
+
+.case-contribution-intro {
+  margin-bottom: 10px;
 }

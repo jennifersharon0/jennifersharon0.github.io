@@ -7,7 +7,7 @@ export const diabetesDeepLearning: Project = {
   kind: 'academic',
   teamSize: 4,
   featured: true,
-  stack: ['PyTorch', 'scikit-learn', 'MLflow', 'Optuna', 'CodeCarbon', 'DVC', 'Docker', 'GitHub Actions', 'FastAPI'],
+  stack: ['PyTorch', 'scikit-learn', 'MLflow', 'Optuna', 'CodeCarbon', 'Docker', 'GitHub Actions', 'FastAPI'],
   links: [],
   content: {
     fr: {
@@ -19,17 +19,24 @@ export const diabetesDeepLearning: Project = {
       context: 'Projet académique · CESI · groupe de 4 étudiants',
       cardResult: 'ROC AUC de 0,82, avec une analyse des biais sur 5 attributs sensibles.',
       highlights: [
-        'Préparation sans fuite : ColumnTransformer + RobustScaler, découpage stratifié 70 / 15 / 15, pondération des classes.',
-        'MLP PyTorch optimisé avec Optuna et suivi dans MLflow, comparé à une régression logistique de référence.',
-        'Audit des biais sur 5 attributs sensibles, empreinte carbone (CodeCarbon), DVC, CI/CD, Docker et structure d’une API FastAPI.',
+        'Préparation sans fuite : ColumnTransformer + RobustScaler, découpage stratifié 70 / 15 / 15, Focal Loss contre le déséquilibre des classes.',
+        'MLP PyTorch optimisé avec Optuna sur 25 essais suivis dans MLflow, comparé à une régression logistique de référence.',
+        'Audit des biais sur 5 attributs sensibles, empreinte carbone (CodeCarbon), intégration continue GitHub Actions, Docker et amorce d’API FastAPI.',
       ],
       problem:
-        "Prédire l'apparition du diabète à partir de données de santé, en construisant un pipeline complet, du prétraitement jusqu'au déploiement, tout en examinant les biais du modèle et son empreinte carbone.",
+        "Prédire l'apparition du diabète à partir de données de santé, en construisant un pipeline complet, du prétraitement jusqu'à l'industrialisation, tout en examinant les biais du modèle et son empreinte carbone.",
+      contributionIntro: 'Ma partie portait sur la préparation des données et l’analyse des biais du modèle.',
+      contribution: [
+        'Nettoyage du jeu de données avec la suppression de 24 206 doublons et la conversion des tranches d’âge en âges médians.',
+        'Sélection des variables par analyse statistique, avec le retrait de six variables peu liées au diabète.',
+        'Découpage en trois jeux stratifiés et pipeline de transformation appris sur l’entraînement uniquement.',
+        'Analyse des biais par groupe de patients avec le rappel, le taux de faux positifs, l’impact disparate et les equalized odds.',
+      ],
       objectives: [
         'Préparer les données sans fuite entre les jeux d’entraînement, de validation et de test.',
         'Construire et optimiser des réseaux de neurones en PyTorch, avec un suivi d’expériences reproductible.',
         'Évaluer le modèle au-delà de la performance globale : classe minoritaire, équité entre groupes, coût énergétique.',
-        'Industrialiser le projet : versionnement des données, tests, CI/CD, conteneurs et API.',
+        'Industrialiser le projet avec l’intégration continue, des conteneurs Docker et une amorce d’API.',
       ],
       data: [
         'Jeu de données de santé aux variables encodées (ex. HighBP, BMI, tranches d’âge de 1 à 13), avec des variables apparemment numériques qui sont en réalité catégorielles.',
@@ -57,8 +64,8 @@ export const diabetesDeepLearning: Project = {
           title: '3. Modélisation et optimisation',
           points: [
             'Modèle de référence simple (régression logistique) puis perceptron multicouche : couches denses, BatchNorm, activation SELU et dropout.',
-            'Déséquilibre des classes traité par pondération de la fonction de coût.',
-            'Suivi des expériences avec MLflow (courbes de perte, matrices de confusion, modèles enregistrés).',
+            'Déséquilibre des classes traité avec la Focal Loss, qui concentre l’apprentissage sur les exemples difficiles à classer.',
+            'Suivi des 25 essais Optuna avec MLflow Tracking (hyperparamètres, métriques par époque, courbe de perte, matrice de confusion), enregistrement de chaque modèle PyTorch avec MLflow Models et comparaison des essais dans l’interface MLflow.',
             'Optimisation des hyperparamètres avec Optuna sur plusieurs campagnes d’essais, comparées par leurs courbes ROC / AUC.',
           ],
         },
@@ -66,17 +73,17 @@ export const diabetesDeepLearning: Project = {
           title: '4. Évaluation responsable',
           points: [
             'Rapport de classification détaillé, centré sur le compromis precision / recall de la classe minoritaire.',
-            'Analyse des biais selon le sexe, l’âge, l’éducation, le revenu et l’état de santé général : matrices de confusion par groupe, impact disparate, equalized odds, rapport global d’alertes.',
+            'Analyse des biais selon le sexe, l’âge, l’éducation, le revenu et l’état de santé général : rappel et taux de faux positifs par groupe avec intervalles de confiance à 95 %, test de comparaison de proportions avec correction de Bonferroni, impact disparate, equalized odds, croisements comme sexe × âge, matrices de confusion par groupe et rapport global d’alertes.',
             "Mesure de l'empreinte carbone de l'inférence avec CodeCarbon, mise en perspective avec des usages courants (recherche web, streaming, e-mail).",
           ],
         },
         {
           title: '5. Industrialisation',
           points: [
-            'Gestion des données avec DVC.',
-            'Tests unitaires sur les modèles, les données et l’API.',
-            'Pipelines CI/CD avec GitHub Actions.',
+            'Intégration continue avec GitHub Actions et construction automatique de l’image Docker.',
+            'Contrôles automatiques du code à chaque modification, avec ruff pour le lint, black pour le formatage et pytest pour les tests.',
             'Dockerfiles distincts pour l’entraînement et le service, et amorce d’une API de prédiction en FastAPI.',
+            'Pipeline DVC préparé pour le versionnement des données.',
           ],
         },
       ],
@@ -100,7 +107,7 @@ export const diabetesDeepLearning: Project = {
         },
         {
           problem: 'Classes déséquilibrées : un modèle naïf aurait ignoré les patients diabétiques.',
-          solution: 'Pondération de la fonction de coût plutôt que génération de données synthétiques, et lecture attentive du recall de la classe minoritaire.',
+          solution: 'Focal Loss plutôt que génération de données synthétiques, et lecture attentive du recall de la classe minoritaire.',
         },
         {
           problem: 'Risque de fuite de données entre les jeux lors du prétraitement.',
@@ -109,11 +116,11 @@ export const diabetesDeepLearning: Project = {
       ],
       learnings: [
         'Une bonne AUC globale ne suffit pas : il faut examiner la classe minoritaire et le comportement du modèle selon les groupes.',
-        'Le suivi d’expériences (MLflow) et le versionnement des données (DVC) rendent les comparaisons entre essais traçables.',
+        'Le suivi d’expériences avec MLflow rend les comparaisons entre essais traçables, des hyperparamètres testés jusqu’au modèle enregistré.',
         'Mesurer l’empreinte carbone de l’inférence permet de discuter du coût réel d’un modèle en production.',
       ],
       skills:
-        'Analyse statistique exploratoire, prétraitement sans fuite, réseaux de neurones avec PyTorch, optimisation d’hyperparamètres (Optuna), suivi d’expériences (MLflow), évaluation de l’équité, mesure d’impact environnemental, MLOps (DVC, tests, GitHub Actions, Docker, FastAPI) et travail en équipe.',
+        'Analyse statistique exploratoire, préparation des données sans fuite et évaluation de l’équité. Travail en équipe sur le reste du pipeline, avec les réseaux de neurones en PyTorch, l’optimisation d’hyperparamètres avec Optuna, le suivi d’expériences MLflow, la mesure de l’empreinte carbone, l’intégration continue GitHub Actions, Docker et l’amorce d’API FastAPI.',
     },
     en: {
       title: 'Predicting diabetes with an end-to-end deep learning pipeline',
@@ -124,17 +131,24 @@ export const diabetesDeepLearning: Project = {
       context: 'Academic project · CESI · team of 4 students',
       cardResult: 'ROC AUC of 0.82, with a bias audit across 5 sensitive attributes.',
       highlights: [
-        'Leak-free preparation: ColumnTransformer + RobustScaler, stratified 70/15/15 split, class weighting.',
-        'A PyTorch MLP tuned with Optuna and tracked in MLflow, compared with a logistic regression baseline.',
-        'Bias audit across 5 sensitive attributes, carbon footprint (CodeCarbon), DVC, CI/CD, Docker and the structure of a FastAPI API.',
+        'Leak-free preparation: ColumnTransformer + RobustScaler, stratified 70/15/15 split, Focal Loss for class imbalance.',
+        'A PyTorch MLP tuned with Optuna over 25 trials tracked in MLflow, compared with a logistic regression baseline.',
+        'Bias audit across 5 sensitive attributes, carbon footprint (CodeCarbon), GitHub Actions continuous integration, Docker and a first FastAPI API.',
       ],
       problem:
-        'Predict the onset of diabetes from health data by building a complete pipeline, from preprocessing to deployment, while examining model bias and carbon footprint.',
+        'Predict the onset of diabetes from health data by building a complete pipeline, from preprocessing to industrialisation, while examining model bias and carbon footprint.',
+      contributionIntro: 'My part covered data preparation and the model’s bias analysis.',
+      contribution: [
+        'Dataset cleaning, with 24,206 duplicates removed and age brackets converted into median ages.',
+        'Feature selection through statistical analysis, dropping six variables weakly related to diabetes.',
+        'Split into three stratified sets and a transformation pipeline fitted on the training data only.',
+        'Bias analysis across patient groups using recall, false positive rate, disparate impact and equalized odds.',
+      ],
       objectives: [
         'Prepare the data with no leakage between training, validation and test sets.',
         'Build and tune neural networks in PyTorch with reproducible experiment tracking.',
         'Evaluate the model beyond overall performance: minority class, fairness across groups, energy cost.',
-        'Industrialise the project: data versioning, tests, CI/CD, containers and an API.',
+        'Industrialise the project with continuous integration, Docker containers and a first API.',
       ],
       data: [
         'A health dataset with encoded variables (e.g. HighBP, BMI, age brackets 1 to 13), including seemingly numeric variables that are actually categorical.',
@@ -162,8 +176,8 @@ export const diabetesDeepLearning: Project = {
           title: '3. Modelling and tuning',
           points: [
             'A simple baseline (logistic regression), then a multilayer perceptron: dense layers, BatchNorm, SELU activation and dropout.',
-            'Class imbalance handled by weighting the loss function.',
-            'Experiments tracked in MLflow (loss curves, confusion matrices, saved models).',
+            'Class imbalance handled with Focal Loss, which focuses training on the examples that are hardest to classify.',
+            'The 25 Optuna trials tracked with MLflow Tracking (hyperparameters, per-epoch metrics, loss curve, confusion matrix), each PyTorch model logged with MLflow Models, and trials compared in the MLflow UI.',
             'Hyperparameters tuned with Optuna over several trial campaigns, compared through their ROC / AUC curves.',
           ],
         },
@@ -171,17 +185,17 @@ export const diabetesDeepLearning: Project = {
           title: '4. Responsible evaluation',
           points: [
             'Detailed classification report focused on the precision / recall trade-off for the minority class.',
-            'Bias analysis by sex, age, education, income and general health: per-group confusion matrices, disparate impact, equalized odds and an overall bias alert report.',
+            'Bias analysis by sex, age, education, income and general health: per-group recall and false positive rate with 95% confidence intervals, a two-proportion test with Bonferroni correction, disparate impact, equalized odds, intersections such as sex × age, per-group confusion matrices and an overall bias alert report.',
             'Inference carbon footprint measured with CodeCarbon and compared with everyday digital activities (web search, streaming, email).',
           ],
         },
         {
           title: '5. Industrialisation',
           points: [
-            'Data management with DVC.',
-            'Unit tests for models, data and the API.',
-            'CI/CD pipelines with GitHub Actions.',
+            'Continuous integration with GitHub Actions and automatic Docker image builds.',
+            'Automatic code checks on every change, with ruff for linting, black for formatting and pytest for tests.',
             'Separate Dockerfiles for training and serving, and a first prediction API in FastAPI.',
+            'A DVC pipeline set up for data versioning.',
           ],
         },
       ],
@@ -205,7 +219,7 @@ export const diabetesDeepLearning: Project = {
         },
         {
           problem: 'Imbalanced classes: a naive model would have ignored diabetic patients.',
-          solution: 'Loss weighting rather than synthetic oversampling, and close attention to minority-class recall.',
+          solution: 'Focal Loss rather than synthetic oversampling, and close attention to minority-class recall.',
         },
         {
           problem: 'Risk of data leakage between sets during preprocessing.',
@@ -214,11 +228,11 @@ export const diabetesDeepLearning: Project = {
       ],
       learnings: [
         'A good overall AUC is not enough: the minority class and the model’s behaviour across groups need to be examined.',
-        'Experiment tracking (MLflow) and data versioning (DVC) make comparisons between runs traceable.',
+        'Experiment tracking with MLflow makes comparisons between runs traceable, from the hyperparameters tried to the logged model.',
         'Measuring inference carbon footprint grounds the discussion about a model’s real cost in production.',
       ],
       skills:
-        'Exploratory statistics, leak-free preprocessing, neural networks with PyTorch, hyperparameter tuning (Optuna), experiment tracking (MLflow), fairness evaluation, environmental impact measurement, MLOps (DVC, tests, GitHub Actions, Docker, FastAPI) and teamwork.',
+        'Exploratory statistics, leak-free data preparation and fairness evaluation. Teamwork on the rest of the pipeline, covering PyTorch neural networks, hyperparameter tuning with Optuna, MLflow experiment tracking, carbon footprint measurement, GitHub Actions continuous integration, Docker and a first FastAPI API.',
     },
   },
 };

@@ -149,7 +149,10 @@ export function ProjectPage() {
 
           {sections.includes('contribution') && c.contribution && (
             <CaseSection id="contribution" title={t.project.contribution}>
-              <BulletList items={c.contribution} className="case-contribution" />
+              <div className="case-contribution">
+                {c.contributionIntro && <p className="case-contribution-intro">{c.contributionIntro}</p>}
+                <BulletList items={c.contribution} />
+              </div>
             </CaseSection>
           )}
 

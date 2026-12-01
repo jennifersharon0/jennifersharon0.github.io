@@ -1,5 +1,5 @@
 /**
- * Informations personnelles — source : CV (public/cv/CV_Jennifer_OUEDRAOGO_Data_Science.pdf).
+ * Informations personnelles — source : CV de Jennifer (non publié sur le site).
  * Les champs vides (ex. github) ne sont pas affichés : il suffit de les renseigner
  * pour qu'ils apparaissent automatiquement dans l'accueil, le contact et le pied de page.
  */
@@ -13,11 +13,6 @@ export const profile = {
   linkedinLabel: 'linkedin.com/in/jennifer-laura-ouedraogo',
   /** URL complète (avec https://) — sinon le lien serait traité comme une page interne du site. */
   github: 'https://github.com/jennifersharon0',
-  /** Fichiers publiés dans public/ ; pour changer de CV, déposer le PDF dans public/cv/ et mettre à jour ce chemin. */
-  cvFile: {
-    fr: 'cv/CV_Jennifer_OUEDRAOGO_Data_Science.pdf',
-    en: 'cv/CV_Jennifer_OUEDRAOGO_Data_Science_EN.pdf',
-  } satisfies Localized<string>,
   location: 'France',
 };
 
